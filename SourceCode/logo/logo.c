@@ -383,7 +383,7 @@ property_double (innerglowgrowradius, _("Grow radius"), 4.0)
   ui_steps      (1, 5)
   ui_gamma      (1.5)
   ui_meta       ("unit", "pixel-distance")
-  description (_("The distance to expand the shadow before blurring. When using inverted modes this setting needs to be at a reasonable degree for it's effect to be noticable."))
+  description (_("The distance to expand the shadow before blurring. When using inverted modes this setting needs to be at a reasonable degree for itꞌs effect to be noticable."))
 ui_meta ("visible", "guichange {bevelinnerglow}")
 
 property_double (innerglownoise, _("Increase Noise"), 60.0)
@@ -405,11 +405,11 @@ ui_meta ("visible", "guichange {bevelinnerglow}")
 
 property_double  (innerglowfixoutline, _("Median to fix non-effected pixels on edges"), 60)
   value_range (50, 100)
-  description (_("Due to a bug I can't solve, not all pixels will be effected by inner glow. Median blur solves that problem.'"))
+  description (_("Due to a bug I canꞌt solve, not all pixels will be effected by inner glow. Median blur solves that problem.ꞌ"))
 ui_meta ("visible", "guichange {bevelinnerglow}")
 
 property_boolean (innerglowclip, _("Prevent Inner Glow Clip Bug"), TRUE)
-  description    (_("Enable or disable the inner glow's clip. When disabled it will create a border bug when blur radius is high. When enabled it will clip Gimp's layers to image size setting and cause inner glow to not work in layer groups."))
+  description    (_("Enable or disable the inner glowꞌs clip. When disabled it will create a border bug when blur radius is high. When enabled it will clip Gimpꞌs layers to image size setting and cause inner glow to not work in layer groups."))
 ui_meta ("visible", "guichange {bevelinnerglow}")
 
 /*Extra outline starts here*/

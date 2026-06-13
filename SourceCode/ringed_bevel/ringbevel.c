@@ -15,7 +15,7 @@
  *
  * Credit to Øyvind Kolås (pippin) for major GEGL contributions
  * 2023 Beaver, Ringed Bevel
-You can test plugin without installing by pasting this syntax into Gimp's GEGL graph (This graph requires other plugins 'ssg' and 'custom-bevel' this filter ships with those two plugins)
+You can test plugin without installing by pasting this syntax into Gimpꞌs GEGL graph (This graph requires other plugins ꞌssgꞌ and ꞌcustom-bevelꞌ this filter ships with those two plugins)
 
 levels out-low=0.00
 id=1
@@ -36,9 +36,9 @@ dst-over aux=[ ref=1 lb:custom-bevel depth=1 gaus=1  ]
 
 Fun fact about this plugin
 
-This plugin is meant to be a GEGL counterpart to a script fu named LAYERFX's "bevel and emboss" with its inner bevel on double ring mode.
-It isn't as simple as just making this part of my bevel filter, as it has a very different algorithm. Script fu can use selection tools in Gimp
-that GEGL can't. That is why GEGL makes this kind of effect radically different, but hey at least it is possible to mimick the double ring inner bevel. :)
+This plugin is meant to be a GEGL counterpart to a script fu named LAYERFXꞌs "bevel and emboss" with its inner bevel on double ring mode.
+It isnꞌt as simple as just making this part of my bevel filter, as it has a very different algorithm. Script fu can use selection tools in Gimp
+that GEGL canꞌt. That is why GEGL makes this kind of effect radically different, but hey at least it is possible to mimick the double ring inner bevel. :)
 
 
 This filter is not a carbon copy of script fu "bevel and emboss" double ring. It has its own unique spin. But that is directly the inspiration.
@@ -80,7 +80,7 @@ property_int  (ringsize, _("Ring size"), 6)
   value_range (4, 9)
   ui_range    (4, 9)
   ui_meta     ("unit", "pixel-distance")
-  description (_("Control the size of the rings. This also creates gaps when bottom bevel's opacity is low."))
+  description (_("Control the size of the rings. This also creates gaps when bottom bevelꞌs opacity is low."))
 
 
 property_double (azimuth, _("Azimuth of the bevel"), 67.0)
@@ -171,7 +171,7 @@ enum_end (shapeofring)
 property_enum (ringshape, _("Shape of ring"),
     shapeofring, shape_of_ring,
                GEGL_MEDIAN_BLUR_NEIGHBORHOOD_CIRCLE)
-  description (_("Shape of the Rings that internally uses Median Blur's neighborhood setting (square, circle, diamond)"))
+  description (_("Shape of the Rings that internally uses Median Blurꞌs neighborhood setting (square, circle, diamond)"))
 
 
 property_double (darkbevelslider, _("Dark color bevel fix"), 0.0)
@@ -181,7 +181,7 @@ property_double (darkbevelslider, _("Dark color bevel fix"), 0.0)
   description (_("Slide up if the Bevel is a dark color and the dark color will conform to the bevel. If not the dark color will not look proper. If this slider is up on a light color then it will modify it in a potential unwanted way."))
 
 property_file_path(imageupload, _("Image Overlay (use grayscale text)"), "")
-    description (_("Upload an image file. Only accepts (png, jpg, raw, svg, bmp, tif, ... If text isn't white this won't work proper.)"))
+    description (_("Upload an image file. Only accepts (png, jpg, raw, svg, bmp, tif, ... If text isnꞌt white this wonꞌt work proper.)"))
 
 
 property_boolean (colormode, _("Recolor bevel"), FALSE)
@@ -335,7 +335,7 @@ static void attach (GeglOperation *operation)
                                   NULL);
 
 
-/*This is a median blur's radius being called to make the bevel larger, I can't use custom bevel's size because that doesn't work in enlarging both custom bevels*/
+/*This is a median blurꞌs radius being called to make the bevel larger, I canꞌt use custom bevelꞌs size because that doesnꞌt work in enlarging both custom bevels*/
     gegl_operation_meta_redirect (operation, "bevelsize", state->mediandictator, "radius");
 
 /*These list the azimuth, elevation and depth of my custom bevel plugin.*/
@@ -372,12 +372,12 @@ static void attach (GeglOperation *operation)
 /*Disable bottom bevel (bevel 2)*/
     gegl_operation_meta_redirect (operation, "bottombevelopacity", state->bevelopacity, "value");
 
-/*Let's analysis what is going on below
+/*Letꞌs analysis what is going on below
 
 The same idref is called 3 times. The first is a bookmark (the id=bookmark) the second is a (ref=bookmark) inside the erase blend mode. THe third is a (ref=bookmark) inside the behind blend mode.
 Remember. idref is a gegl:nop (no operation).
 
-There are two blend modes being called "erase blend mode" gegl:dst-out, and the behind blend mode and "gegl:dst-over" The blend modes that the bevels call are baked inside custom-bevel's .c file
+There are two blend modes being called "erase blend mode" gegl:dst-out, and the behind blend mode and "gegl:dst-over" The blend modes that the bevels call are baked inside custom-bevelꞌs .c file
 not this. They are being called by bevel1 and bevel2, but so is every other property name of custom bevel.
 
 Fix is a median blur radius=0 at the end that resets internal values in the graph from a known bug where the drop shadow filter glitches out. median blur at 0 makes 0 changes to an image.

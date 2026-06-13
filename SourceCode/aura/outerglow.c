@@ -220,7 +220,7 @@ static void attach (GeglOperation *operation)
                                   "operation", "gegl:median-blur", "radius", 0, "abyss-policy", 0, 
                                   NULL);
 
-/* Median Blur at 0 repairs a GEGL Graph from Opacity bug. This is for Gimp's non-destructive future */
+/* Median Blur at 0 repairs a GEGL Graph from Opacity bug. This is for Gimpꞌs non-destructive future */
 
   gegl_operation_meta_redirect (operation, "color", color, "value");
   gegl_operation_meta_redirect (operation, "radius", lblur, "radius");
